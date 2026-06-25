@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 text-white">Soldier Monitoring</h1>
+    <p class="text-secondary mb-0">Search, filter, and monitor unit health at mission scale.</p>
+  </div>
+  <form class="d-flex gap-2" method="get">
+    <input type="search" name="search" class="form-control form-control-dark" placeholder="Search by name, ID, battalion" value="{{ search }}">
+    <button class="btn btn-primary">Search</button>
+  </form>
+</div>
+<div class="card bg-card rounded-4 p-4 mb-4">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <select name="status" class="form-select form-select-dark" onchange="this.form.submit()">
+        <option value="">All Status</option>
+        <option value="Active" {% if status_filter == 'Active' %}selected{% endif %}>Active</option>
+        <option value="Standby" {% if status_filter == 'Standby' %}selected{% endif %}>Standby</option>
+        <option value="Injured" {% if status_filter == 'Injured' %}selected{% endif %}>Injured</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <select name="sort" class="form-select form-select-dark" onchange="this.form.submit()">
+        <option value="last_update" {% if sort == 'last_update' %}selected{% endif %}>Sort by Last Update</option>
+        <option value="risk_score" {% if sort == 'risk_score' %}selected{% endif %}>Sort by Risk</option>
+      </select>
+    </div>
+  </div>
+</div>
+<div class="table-responsive">
+  <table class="table table-dark table-hover rounded-4 align-middle">
+    <thead>
+      <tr>
+        <th>Soldier ID</th>
+        <th>Name</th>
+        <th>Rank</th>
+        <th>Battalion</th>
+        <th>Heart Rate</th>
+        <th>Temperature</th>
+        <th>Stress</th>
+        <th>Fatigue</th>
+        <th>Risk Score</th>
+        <th>Status</th>
+        <th>Last Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for soldier in soldiers.items %}
+      <tr onclick="window.location='{{ url_for('soldiers.profile', soldier_id=soldier.id) }}';" style="cursor:pointer;">
+        <td>{{ soldier.soldier_id }}</td>
+        <td>{{ soldier.name }}</td>
+        <td>{{ soldier.rank }}</td>
+        <td>{{ soldier.battalion }}</td>
+        <td>{{ soldier.last_record.heart_rate if soldier.last_record else 'N/A' }}</td>
+        <td>{{ soldier.last_record.temperature if soldier.last_record else 'N/A' }}</td>
+        <td>{{ soldier.last_record.stress_level if soldier.last_record else 'N/A' }}</td>
+        <td>{{ soldier.last_record.fatigue_level if soldier.last_record else 'N/A' }}</td>
+        <td>{{ soldier.last_record.risk_score if soldier.last_record else 'N/A' }}</td>
+        <td>{{ soldier.status }}</td>
+        <td>{{ soldier.last_update or 'N/A' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% if soldiers.has_prev %}
+    <li class="page-item"><a class="page-link" href="?page={{ soldiers.prev_num }}&search={{ search }}&status={{ status_filter }}&sort={{ sort }}">Previous</a></li>
+    {% endif %}
+    {% for page_num in soldiers.iter_pages() %}
+      {% if page_num %}
+      <li class="page-item {% if page_num == soldiers.page %}active{% endif %}"><a class="page-link" href="?page={{ page_num }}&search={{ search }}&status={{ status_filter }}&sort={{ sort }}">{{ page_num }}</a></li>
+      {% else %}
+      <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+    {% if soldiers.has_next %}
+    <li class="page-item"><a class="page-link" href="?page={{ soldiers.next_num }}&search={{ search }}&status={{ status_filter }}&sort={{ sort }}">Next</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}

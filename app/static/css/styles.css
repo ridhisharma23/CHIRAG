@@ -1,0 +1,166 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #0B1220;
+  color: #F8FAFC;
+}
+
+body {
+  min-height: 100vh;
+  background: #0B1220;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  font-size: 0.85rem;
+  color: #9CA3AF;
+}
+
+.nav-link {
+  color: #E2E8F0;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #2563EB;
+}
+
+.topbar {
+  background: #090F1A;
+}
+
+.notification-pill {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: rgba(37,99,235,0.16);
+  color: #E0F2FE;
+}
+
+.bg-card {
+  background: #111827;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.stat-card,
+.metric-card,
+.card {
+  box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+}
+
+.stat-title,
+.metric-label {
+  color: #9CA3AF;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.stat-value,
+.metric-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.timeline {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-top: 0.55rem;
+}
+
+.table-responsive table {
+  min-width: 1000px;
+}
+
+.form-control-dark,
+.form-select-dark {
+  background: #111827;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #F8FAFC;
+}
+
+.form-control-dark:focus,
+.form-select-dark:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 0.2rem rgba(37,99,235,0.25);
+}
+
+.auth-body {
+  background: linear-gradient(180deg, #050913 0%, #0B1220 100%);
+}
+
+.auth-container {
+  padding: 2rem;
+}
+
+.login-panel {
+  width: 420px;
+}
+
+.btn-primary {
+  background: #2563EB;
+  border-color: #2563EB;
+}
+
+.btn-primary:hover {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+}
+
+.page-header h1,
+.page-header p {
+  margin: 0;
+}
+
+.page-header .text-white {
+  letter-spacing: 0.02em;
+}
+
+.table-hover tbody tr:hover {
+  background: rgba(255,255,255,0.06);
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    width: 260px;
+    min-height: auto;
+    position: sticky;
+    top: 0;
+  }
+
+  .app-shell {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}

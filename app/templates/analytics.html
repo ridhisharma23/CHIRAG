@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 text-white">Analytics Dashboard</h1>
+    <p class="text-secondary mb-0">Enterprise-level health and risk analytics for mission command.</p>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-4 col-md-6">
+    <div class="stat-card bg-card p-4 rounded-4">
+      <div class="stat-title">Alert Types</div>
+      <div class="stat-value">{{ alert_counts|length }}</div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-md-6">
+    <div class="stat-card bg-card p-4 rounded-4">
+      <div class="stat-title">Risk Categories</div>
+      <div class="stat-value">{{ risk_distribution|length }}</div>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mt-3">
+  <div class="col-xl-6">
+    <div class="card bg-card rounded-4 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 text-white mb-0">Health Trend Series</h2>
+      </div>
+      <canvas id="trendChart"></canvas>
+    </div>
+  </div>
+  <div class="col-xl-6">
+    <div class="card bg-card rounded-4 p-4">
+      <h2 class="h5 text-white mb-3">Risk Distribution</h2>
+      <canvas id="riskChart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mt-3">
+  <div class="col-lg-6">
+    <div class="card bg-card rounded-4 p-4">
+      <h2 class="h5 text-white mb-3">Alert Frequency</h2>
+      <canvas id="alertChart"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card bg-card rounded-4 p-4">
+      <h2 class="h5 text-white mb-3">Fatigue Prediction</h2>
+      <div class="progress" style="height: 32px;">
+        <div class="progress-bar bg-warning" role="progressbar" style="width: 58%;">58%</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const trendLabels = [{% for record in health_trends %}'{{ record.recorded_at }}',{% endfor %}];
+const hrData = [{% for record in health_trends %}{{ record.heart_rate }},{% endfor %}];
+const tempData = [{% for record in health_trends %}{{ record.temperature }},{% endfor %}];
+
+new Chart(document.getElementById('trendChart'), {
+  type: 'line',
+  data: {
+    labels: trendLabels,
+    datasets: [
+      { label: 'Heart Rate', data: hrData, borderColor: '#2563EB', tension: 0.3, fill: false },
+      { label: 'Temperature', data: tempData, borderColor: '#F59E0B', tension: 0.3, fill: false }
+    ]
+  },
+  options: { responsive: true }
+});
+
+new Chart(document.getElementById('riskChart'), {
+  type: 'doughnut',
+  data: {
+    labels: [{% for item in risk_distribution %}'{{ item[0] }}',{% endfor %}],
+    datasets: [{ data: [{% for item in risk_distribution %}{{ item[1] }},{% endfor %}], backgroundColor: ['#22C55E', '#F59E0B', '#EF4444', '#2563EB'] }]
+  }
+});
+
+new Chart(document.getElementById('alertChart'), {
+  type: 'bar',
+  data: {
+    labels: [{% for item in alert_counts %}'{{ item[0] }}',{% endfor %}],
+    datasets: [{ data: [{% for item in alert_counts %}{{ item[1] }},{% endfor %}], backgroundColor: '#2563EB' }]
+  },
+  options: { responsive: true }
+});
+</script>
+{% endblock %}

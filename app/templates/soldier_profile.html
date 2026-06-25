@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 text-white">{{ soldier.name }} — Profile</h1>
+    <p class="text-secondary mb-0">Overview of mission readiness, health trends, and risk history.</p>
+  </div>
+  <div>
+    <span class="badge bg-warning text-dark">{{ soldier.status }}</span>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-xl-4">
+    <div class="card bg-card rounded-4 p-4">
+      <h2 class="h6 text-muted">Personal Information</h2>
+      <dl class="row mt-3">
+        <dt class="col-5 text-secondary">Soldier ID</dt><dd class="col-7">{{ soldier.soldier_id }}</dd>
+        <dt class="col-5 text-secondary">Rank</dt><dd class="col-7">{{ soldier.rank }}</dd>
+        <dt class="col-5 text-secondary">Battalion</dt><dd class="col-7">{{ soldier.battalion }}</dd>
+        <dt class="col-5 text-secondary">Last Update</dt><dd class="col-7">{{ soldier.last_update or 'N/A' }}</dd>
+      </dl>
+    </div>
+    <div class="card bg-card rounded-4 p-4 mt-4">
+      <h2 class="h6 text-muted">Recent Alerts</h2>
+      <ul class="list-unstyled mt-3">
+        {% for alert in soldier.alerts.order_by(alert.created_at.desc()).limit(4).all() %}
+        <li class="mb-3">
+          <div class="d-flex justify-content-between">
+            <strong>{{ alert.alert_type }}</strong>
+            <span class="badge bg-danger">{{ alert.severity }}</span>
+          </div>
+          <small class="text-secondary">{{ alert.message }}</small>
+        </li>
+        {% else %}
+        <li class="text-secondary">No recent alerts recorded.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-xl-8">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="metric-card bg-card p-4 rounded-4">
+          <div class="metric-label">Latest Heart Rate</div>
+          <div class="metric-value">{{ recent_records[0].heart_rate if recent_records else 'N/A' }} bpm</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="metric-card bg-card p-4 rounded-4">
+          <div class="metric-label">Latest Temperature</div>
+          <div class="metric-value">{{ recent_records[0].temperature if recent_records else 'N/A' }} °C</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="metric-card bg-card p-4 rounded-4">
+          <div class="metric-label">Stress Level</div>
+          <div class="metric-value">{{ recent_records[0].stress_level if recent_records else 'N/A' }}%</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="metric-card bg-card p-4 rounded-4">
+          <div class="metric-label">Fatigue Level</div>
+          <div class="metric-value">{{ recent_records[0].fatigue_level if recent_records else 'N/A' }}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="card bg-card rounded-4 p-4 mt-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 text-white mb-0">Health Trends</h2>
+        <span class="badge bg-primary">Telemetry</span>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <canvas id="heartRateChart"></canvas>
+        </div>
+        <div class="col-lg-6">
+          <canvas id="tempChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="card bg-card rounded-4 p-4 mt-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 text-white mb-0">Risk Assessment</h2>
+        <span class="badge bg-warning text-dark">AI Ready</span>
+      </div>
+      <canvas id="riskTrendChart"></canvas>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const healthSeries = {
+  labels: [{% for record in recent_records %}'{{ record.recorded_at }}',{% endfor %}],
+  heart: [{% for record in recent_records %}{{ record.heart_rate }},{% endfor %}],
+  temp: [{% for record in recent_records %}{{ record.temperature }},{% endfor %}],
+  risk: [{% for record in recent_records %}{{ record.risk_score }},{% endfor %}],
+};
+
+new Chart(document.getElementById('heartRateChart'), {
+  type: 'line',
+  data: {
+    labels: healthSeries.labels,
+    datasets: [{ label: 'Heart Rate', data: healthSeries.heart, borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.15)', tension: 0.3 }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('tempChart'), {
+  type: 'line',
+  data: {
+    labels: healthSeries.labels,
+    datasets: [{ label: 'Temperature', data: healthSeries.temp, borderColor: '#F59E0B', backgroundColor: 'rgba(245,158,11,0.15)', tension: 0.3 }]
+  },
+  options: { responsive: true, plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('riskTrendChart'), {
+  type: 'bar',
+  data: {
+    labels: healthSeries.labels,
+    datasets: [{ label: 'Risk Score', data: healthSeries.risk, backgroundColor: '#EF4444' }]
+  },
+  options: { responsive: true }
+});
+</script>
+{% endblock %}

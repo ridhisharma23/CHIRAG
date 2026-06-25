@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 text-white">Command Overview</h1>
+    <p class="text-secondary mb-0">Real-time soldier readiness and risk status.</p>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-3 col-sm-6">
+    <div class="stat-card bg-card p-4 rounded-4">
+      <div class="stat-title">Total Soldiers</div>
+      <div class="stat-value">{{ total_soldiers }}</div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-sm-6">
+    <div class="stat-card bg-card p-4 rounded-4">
+      <div class="stat-title">Active Soldiers</div>
+      <div class="stat-value">{{ active_soldiers }}</div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-sm-6">
+    <div class="stat-card bg-card p-4 rounded-4">
+      <div class="stat-title">Critical Alerts</div>
+      <div class="stat-value text-danger">{{ critical_alerts }}</div>
+    </div>
+  </div>
+  <div class="col-lg-3 col-sm-6">
+    <div class="stat-card bg-card p-4 rounded-4">
+      <div class="stat-title">Active Missions</div>
+      <div class="stat-value">{{ active_missions }}</div>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mt-3">
+  <div class="col-xl-4 col-md-6">
+    <div class="metric-card bg-card p-4 rounded-4">
+      <div class="metric-label">Average Heart Rate</div>
+      <div class="metric-value">{{ average_hr }} bpm</div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-md-6">
+    <div class="metric-card bg-card p-4 rounded-4">
+      <div class="metric-label">Average Temperature</div>
+      <div class="metric-value">{{ average_temp }} °C</div>
+    </div>
+  </div>
+  <div class="col-xl-4 col-md-12">
+    <div class="metric-card bg-card p-4 rounded-4">
+      <div class="metric-label">Network Status</div>
+      <div class="metric-value text-success">Operational</div>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mt-4">
+  <div class="col-lg-8">
+    <div class="card bg-card rounded-4 p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 text-white mb-0">Soldier Health Feed</h2>
+        <span class="badge bg-primary">Live</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-dark table-borderless align-middle">
+          <thead>
+            <tr>
+              <th>Soldier</th>
+              <th>Rank</th>
+              <th>Battalion</th>
+              <th>Status</th>
+              <th>Last Update</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for soldier in soldiers %}
+            <tr>
+              <td>{{ soldier.name }}</td>
+              <td>{{ soldier.rank }}</td>
+              <td>{{ soldier.battalion }}</td>
+              <td>{{ soldier.status }}</td>
+              <td>{{ soldier.last_update or "N/A" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card bg-card rounded-4 p-4 h-100">
+      <h2 class="h5 text-white mb-3">Operational Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-dot bg-success"></span>
+          <div>
+            <div class="timeline-title">Command network stable</div>
+            <small class="text-secondary">2 minutes ago</small>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dot bg-warning"></span>
+          <div>
+            <div class="timeline-title">Fatigue event detected</div>
+            <small class="text-secondary">12 minutes ago</small>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dot bg-danger"></span>
+          <div>
+            <div class="timeline-title">Emergency alert issued</div>
+            <small class="text-secondary">35 minutes ago</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

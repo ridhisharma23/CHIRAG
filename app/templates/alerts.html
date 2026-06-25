@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="h3 text-white">Alert Management</h1>
+    <p class="text-secondary mb-0">Monitor and act on mission-critical alerts in real time.</p>
+  </div>
+</div>
+<div class="card bg-card rounded-4 p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 text-white mb-0">Alert Timeline</h2>
+  </div>
+  <div class="timeline">
+    {% for alert in alerts %}
+    <div class="timeline-item">
+      <span class="timeline-dot {% if alert.severity == 'Critical' %}bg-danger{% elif alert.severity == 'Warning' %}bg-warning{% else %}bg-success{% endif %}"></span>
+      <div>
+        <div class="timeline-title">{{ alert.alert_type }} — {{ alert.soldier.name }}</div>
+        <small class="text-secondary">{{ alert.message }}</small>
+        <div class="mt-2 d-flex gap-2">
+          {% if not alert.acknowledged %}
+          <form action="{{ url_for('alerts.acknowledge', alert_id=alert.id) }}" method="post" style="display:inline;">
+            {{ csrf_token() | safe }}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <button class="btn btn-sm btn-outline-light">Acknowledge</button>
+          </form>
+          {% endif %}
+          {% if not alert.resolved %}
+          <form action="{{ url_for('alerts.resolve', alert_id=alert.id) }}" method="post" style="display:inline;">
+            {{ csrf_token() | safe }}
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <button class="btn btn-sm btn-danger">Resolve</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-secondary">No active alerts. All systems normal.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
