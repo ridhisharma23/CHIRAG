@@ -16,13 +16,13 @@ def seed():
         db.drop_all()
         db.create_all()
 
-        admin = User(username="admin", email="admin@chirag.local", role="Admin")
+        admin = User(username="admin", email="admin@battlecare.local", role="Admin")
         admin.set_password("AdminPass123")
-        commander = User(username="commander", email="commander@chirag.local", role="Commander")
+        commander = User(username="commander", email="commander@battlecare.local", role="Commander")
         commander.set_password("CommanderPass123")
-        medic = User(username="medic", email="medic@chirag.local", role="Medical Officer")
+        medic = User(username="medic", email="medic@battlecare.local", role="Medical Officer")
         medic.set_password("MedicPass123")
-        operator = User(username="operator", email="operator@chirag.local", role="Operator")
+        operator = User(username="operator", email="operator@battlecare.local", role="Operator")
         operator.set_password("OperatorPass123")
 
         db.session.add_all([admin, commander, medic, operator])
@@ -96,7 +96,7 @@ def seed():
             )
             db.session.add(alert)
         db.session.commit()
-        print("Database seeded with sample CHIRAG data.")
+        print("Database seeded with sample BattleCare data.")
 
 
 if __name__ == "__main__":

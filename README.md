@@ -1,4 +1,4 @@
-# CHIRAG
+# BattleCare
 
 Comprehensive Health and Intelligence Remote Awareness Grid
 
@@ -42,7 +42,7 @@ pip install -r requirements.txt
 ```powershell
 setx SECRET_KEY "your-secret"
 setx JWT_SECRET_KEY "your-jwt-secret"
-setx DATABASE_URL "postgresql://user:pass@localhost:5432/chirag"
+setx DATABASE_URL "postgresql://user:pass@localhost:5432/battlecare"
 ```
 
 5. Initialize the database:
